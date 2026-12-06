@@ -20,6 +20,8 @@ local pluginName, componentName, signalTable, my_handle = select(1,...), select(
 --   PIXEL LINE IP (STROBE 3 IP) (FixtureType 56, Mode 9 '68DMX')
 --   GLP JDC1       (FixtureType 99, Mode 3 'SPix (68CH)')
 --   Color Strike M (FixtureType 98, Mode 2 '74Ch Mode')
+--   COLORado PXL Bar 16    (FixtureType 73, Mode 3 'Single Control: Standard Mode 84ch')
+--   Impression X4 Bar 20   (FixtureType 44, Mode 7 'Single Pixel')
 -- Add more entries to FIXTURE_TYPES to support additional fixture types.
 -- ===========================================================================
 
@@ -75,6 +77,23 @@ local FIXTURE_TYPES = {
         pixelGroups = {
             { name = "Plate", groupIndex = 1, count = 14 },
             { name = "Beam", groupIndex = 2, count = 28 },
+        },
+    },
+    {
+        key = "pxl_bar_16",
+        menuLabel = "COLORado PXL Bar 16 (FixtureType 73, Mode 3 'Single Control: Standard Mode 84ch')",
+        nameLabel = "PXL Bar 16",
+        pixelGroups = {
+            { name = "Zoom 1 Beams", groupIndex = 1, count = 8 },
+            { name = "Zoom 2 Beams", groupIndex = 2, count = 8 },
+        },
+    },
+    {
+        key = "impression_x4_bar_20",
+        menuLabel = "Impression X4 Bar 20 (FixtureType 44, Mode 7 'Single Pixel')",
+        nameLabel = "Impression X4 Bar 20",
+        pixelGroups = {
+            { name = "Body Single Pixel", groupIndex = 1, count = 20 },
         },
     },
 }
