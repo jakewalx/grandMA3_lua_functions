@@ -18,6 +18,8 @@ local pluginName, componentName, signalTable, my_handle = select(1,...), select(
 --   MAC One        (FixtureType 17, Mode 3 'Ludicrous')
 --   JDC2 IP V2     (FixtureType 55, Mode 5 'M5 Pixel (85ch)')
 --   PIXEL LINE IP (STROBE 3 IP) (FixtureType 56, Mode 9 '68DMX')
+--   GLP JDC1       (FixtureType 99, Mode 3 'SPix (68CH)')
+--   Color Strike M (FixtureType 98, Mode 2 '74Ch Mode')
 -- Add more entries to FIXTURE_TYPES to support additional fixture types.
 -- ===========================================================================
 
@@ -55,6 +57,24 @@ local FIXTURE_TYPES = {
         nameLabel = "PIXEL LINE IP",
         pixelGroups = {
             { name = "Body", groupIndex = 1, count = 32 },
+        },
+    },
+    {
+        key = "glp_jdc1",
+        menuLabel = "GLP JDC1 (FixtureType 99, Mode 3 'SPix (68CH)')",
+        nameLabel = "GLP JDC1",
+        pixelGroups = {
+            { name = "Main Plate", groupIndex = 1, count = 12 },
+            { name = "Main Beam", groupIndex = 2, count = 12 },
+        },
+    },
+    {
+        key = "color_strike_m",
+        menuLabel = "Color Strike M (FixtureType 98, Mode 2 '74Ch Mode')",
+        nameLabel = "Color Strike M",
+        pixelGroups = {
+            { name = "Plate", groupIndex = 1, count = 14 },
+            { name = "Beam", groupIndex = 2, count = 28 },
         },
     },
 }
