@@ -10,7 +10,8 @@ local pluginName, componentName, signalTable, my_handle = select(1,...), select(
 -- single Group (next free slot), named "<Fixture type> <FixtureID>".
 --
 -- Addressing used: Fixture <id>.<pixelGroupIndex>.<subIndex>, e.g.
--- Fixture 5.1.1 Thru 5.1.7 selects Beam Pixel 1..7 of fixture 5.
+-- Fixture 5.1.1 Thru .1.7 selects Beam Pixel 1..7 of fixture 5 (the Thru
+-- side drops the repeated fixture id, keeping the leading dot).
 --
 -- Fixture type table below is built from the DMXChannels editor layouts for:
 --   MAC Aura XIP   (FixtureType 93, Mode 4 'Ludicrous')
@@ -142,8 +143,8 @@ local function BuildFixtureSelection(fixtureID, fixtureType)
             parts[#parts + 1] = string.format("Fixture %d.%d.1", fixtureID, pg.groupIndex)
         else
             parts[#parts + 1] = string.format(
-                "Fixture %d.%d.1 Thru %d.%d.%d",
-                fixtureID, pg.groupIndex, fixtureID, pg.groupIndex, pg.count
+                "Fixture %d.%d.1 Thru .%d.%d",
+                fixtureID, pg.groupIndex, pg.groupIndex, pg.count
             )
         end
     end
